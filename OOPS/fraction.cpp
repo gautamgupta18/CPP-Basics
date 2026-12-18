@@ -1,5 +1,4 @@
 #include <iostream>
-#include <algorithm>
 using namespace std ;
 class Fraction {
     public:
@@ -10,26 +9,28 @@ class Fraction {
     }
     Fraction(){}
 };
+int HCF( int a , int b ) 
+{
+    if ( a == 0)  return b ;
+    return HCF( b % a , a) ;
+}
 void simplyfy(int n , int d)
     {
-        for ( int i = 2 ; i <= min(n,d) ; i++)
-           if ( n % i == 0 and d % i == 0 ) {
-            n = n / i ;
-            d = d / i ;
-            i -- ;
-           }
-           cout << endl << n << "/" << d ;
+        int hcf = HCF( n , d ) ;
+        n = n / hcf ;
+        d = d / hcf ;
+        cout << endl << n << "/" << d ;
     }
- void simplyfy(Fraction f)
+ void simplyfy(Fraction& f)
     {
-        for ( int i = 2 ; i <= min(f.num,f.den) ; i++)
-           if ( f.num % i == 0 and f.den % i == 0 ) {
-            f.num = f.num / i ;
-            f.den = f.den / i ;
-            i -- ;
-           }
-           cout << endl << f.num << "/" << f.den ;
+        int hcf = HCF(f.num , f.den ) ;
+        f.num /= hcf ;
+        f.den /= hcf ;
+        cout << endl << f.num << "/" << f.den ;
     }
+void print(Fraction f) {
+    cout << endl << f.num << "/" << f.den ;
+}
 void sum(Fraction &f , Fraction &s) {
         simplyfy( f.num * s.den + s.num * f.den  , f.den * s.den) ;
     }
